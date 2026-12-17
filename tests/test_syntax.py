@@ -672,7 +672,11 @@ def test_email_invalid_character_smtputf8_off(email_input: str, expected_error: 
 
 
 def test_email_empty_local() -> None:
-    validate_email("@test", allow_empty_local=True, test_environment=True)
+    result = validate_email("@test", allow_empty_local=True, test_environment=True)
+    # An empty local part is still ASCII, so ascii_email must be set.
+    assert result.ascii_local_part == ""
+    assert result.ascii_email == "@test"
+    assert result.smtputf8 is False
 
     # This next one might not be desirable.
     validate_email("\"\"@test", allow_empty_local=True, allow_quoted_local=True, test_environment=True)
